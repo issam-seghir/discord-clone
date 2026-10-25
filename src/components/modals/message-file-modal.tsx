@@ -31,7 +31,7 @@ export function MessageFileModal() {
 	const isModalOpen = isOpen && type === "messageFile";
 
 	const schema = z.object({
-		fileUrl: z.string().min(1, { message: "Attachment is invalid" }),
+		fileUrl: z.string().min(1, { error: "Attachment is invalid" }),
 	});
 	const form = useForm({
 		resolver: zodResolver(schema),

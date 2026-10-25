@@ -34,11 +34,11 @@ export function EditChannelModal() {
 	const schema = z.object({
 		name: z
 			.string()
-			.min(1, { message: "Channel name is required" })
+			.min(1, { error: "Channel name is required" })
 			.refine((name) => name !== "general", {
-				message: "Channel name can't be 'general'",
+				error: "Channel name can't be 'general'",
 			}),
-		type: z.nativeEnum(ChannelType),
+		type: z.enum(ChannelType),
 	});
 	const form = useForm({
 		resolver: zodResolver(schema),
