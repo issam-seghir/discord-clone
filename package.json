@@ -26,6 +26,8 @@
 			"unrs-resolver"
 		],
 		"overrides": {
+			"brace-expansion@>=4": "^5.0.12",
+			"brace-expansion@^1": "^1.1.21",
 			"effect": "^3.22.1",
 			"postcss": "^8.5.26",
 			"sharp": "^0.35.3",
@@ -81,8 +83,8 @@
 		"@types/node": "^26.2.0",
 		"@types/react": "^19.2.18",
 		"@types/react-dom": "^19.2.4",
-		"eslint": "^9.39.5",
-		"eslint-config-next": "16.3.1",
+		"eslint": "^10.13.0",
+		"eslint-config-next": "16.4.3",
 		"postcss": "^8.5.26",
 		"prisma": "^5.22.0",
 		"simple-zustand-devtools": "^1.1.0",
