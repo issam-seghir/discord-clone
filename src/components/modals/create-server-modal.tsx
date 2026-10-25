@@ -91,7 +91,7 @@ export function CreateServerModal() {
 														<Button
 															onClick={() => field.onChange("")}
 															type="button"
-															className="w-7 h-7  p-[.35rem] absolute bg-rose-500 hover:bg-rose-800 text-white top-0 right-0 rounded-full shadow-sm"
+															className="w-7 h-7  p-[.35rem] absolute bg-rose-500 hover:bg-rose-800 text-white top-0 right-0 rounded-full shadow-xs"
 														>
 															<svg
 																xmlns="http://www.w3.org/2000/svg"
