@@ -2,7 +2,7 @@ import { NextApiRequest } from "next";
 import { NextApiResponseServerIo } from "@/types/server";
 import { getCurrentProfilePage } from "@/lib/query";
 import { prisma } from "@/lib/prismadb";
-import { MemberRole } from "@prisma/client";
+import { MemberRole } from "@/generated/prisma/browser";
 
 
 

@@ -5,7 +5,7 @@ import { MediaRoom } from "@/components/media-room";
 import { getChannel, getCurrentProfile,getGeneralServer, getMember } from "@/lib/query";
 import { cn } from "@/lib/utils";
 import { auth } from "@clerk/nextjs/server";
-import { ChannelType } from "@prisma/client";
+import { ChannelType } from "@/generated/prisma/browser";
 import { redirect } from "next/navigation";
 
 

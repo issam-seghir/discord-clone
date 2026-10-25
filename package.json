@@ -9,6 +9,7 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build --webpack",
+		"postinstall": "prisma generate",
 		"start": "next start",
 		"lint": "eslint .",
 		"setup": "npx prisma migrate dev -n initial-setup && npx prisma db seed"

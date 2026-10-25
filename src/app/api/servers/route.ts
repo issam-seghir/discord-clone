@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prismadb";
 import { getCurrentProfile } from "@/lib/query";
-import { MemberRole } from "@prisma/client";
+import { MemberRole } from "@/generated/prisma/browser";
 import { NextResponse } from "next/server";
 import { v4 as uuidv4 } from "uuid";
 

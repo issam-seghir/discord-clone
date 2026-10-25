@@ -3,7 +3,7 @@ import coreWebVitals from "eslint-config-next/core-web-vitals";
 /** @type {import('eslint').Linter.Config[]} */
 const config = [
 	{
-		ignores: [".next/**", "node_modules/**", "next-env.d.ts"],
+		ignores: [".next/**", "node_modules/**", "next-env.d.ts", "src/generated/**"],
 	},
 	...coreWebVitals,
 	{

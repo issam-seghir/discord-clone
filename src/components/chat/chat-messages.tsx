@@ -6,7 +6,7 @@ import { useChatQuery } from "@/hooks/use-chat-query";
 import { useChatScroll } from "@/hooks/use-chat-scroll";
 import { useChatSocket } from "@/hooks/use-chat-socket";
 import { MessagesWithMemberWithProfile } from "@/types/server";
-import { Member } from "@prisma/client";
+import { Member } from "@/generated/prisma/browser";
 import { format } from "date-fns";
 import { Loader2, ServerCrash } from "lucide-react";
 import { ElementRef, Fragment, useRef } from "react";
