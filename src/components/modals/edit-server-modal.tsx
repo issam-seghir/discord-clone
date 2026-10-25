@@ -32,8 +32,8 @@ export function EditServerModal() {
 	const isModelOpen = isOpen && type === "editServer";
 
 	const schema = z.object({
-		name: z.string().min(1, { message: "Server name is required" }),
-		imageUrl: z.string().min(1, { message: "Image URL is invalid" }),
+		name: z.string().min(1, { error: "Server name is required" }),
+		imageUrl: z.string().min(1, { error: "Image URL is invalid" }),
 	});
 	const form = useForm({
 		resolver: zodResolver(schema),
