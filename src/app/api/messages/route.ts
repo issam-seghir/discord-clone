@@ -1,7 +1,7 @@
 
 import { prisma } from "@/lib/prismadb";
 import { getCurrentProfile } from "@/lib/query";
-import { Message } from "@prisma/client";
+import { Message } from "@/generated/prisma/browser";
 import { NextResponse } from "next/server";
 
 const MESSAGE_BATCH = 10;

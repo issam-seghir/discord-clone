@@ -1,4 +1,4 @@
-import { Channel, ChannelType, Server } from "@prisma/client";
+import { Channel, ChannelType, Server } from "@/generated/prisma/browser";
 import { StateCreator } from "zustand";
 
 export type ModalType =

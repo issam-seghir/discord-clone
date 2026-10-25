@@ -1,7 +1,7 @@
 "use client"
 import { ActionTooltip } from '@/components/ui/action-tooltip';
 import { cn } from '@/lib/utils';
-import { Channel, ChannelType, MemberRole, Server } from '@prisma/client'
+import { Channel, ChannelType, MemberRole, Server } from '@/generated/prisma/browser'
 import { Edit, Hash, Mic, Trash, Video ,Lock} from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
 import React from 'react'

@@ -8,7 +8,7 @@ import { UserAvatar } from "@/components/user/user-avatar";
 import { cn } from "@/lib/utils";
 import { useStore } from "@/store/store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Member, MemberRole, Profile } from "@prisma/client";
+import { Member, MemberRole, Profile } from "@/generated/prisma/browser";
 import axios from "axios";
 import { Edit, FileText, ShieldAlert, ShieldCheck, Trash } from "lucide-react";
 import Image from "next/image";
