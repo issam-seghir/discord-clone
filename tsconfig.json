@@ -28,12 +28,6 @@
     },
     "target": "ES2017"
   },
-  "ts-node": {
-    //* Add this when using ts-node
-    "compilerOptions": {
-      "module": "commonjs"
-    }
-  },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
