@@ -70,8 +70,7 @@
 		"react-hook-form": "^7.85.0",
 		"socket.io": "^4.8.3",
 		"socket.io-client": "^4.8.3",
-		"tailwind-merge": "^2.6.1",
-		"tailwindcss-animate": "^1.0.7",
+		"tailwind-merge": "^3.7.0",
 		"uploadthing": "^7.7.4",
 		"uuid": "^14.0.1",
 		"zod": "^3.25.76",
@@ -89,6 +88,7 @@
 		"simple-zustand-devtools": "^1.1.0",
 		"tailwindcss": "^4.3.3",
 		"ts-node": "^10.9.2",
+		"tw-animate-css": "^1.4.0",
 		"typescript": "^5.9.3"
 	}
 }
