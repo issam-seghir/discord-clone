@@ -1,7 +1,6 @@
 import { createUserModelSlice } from "@/store/use-modal-slice";
 import { Store } from "@/types/store";
 import { createSelectorFunctions, ZustandFuncSelectors } from "auto-zustand-selectors-hook";
-import { mountStoreDevtool } from "simple-zustand-devtools";
 import { create } from "zustand";
 import { devtools, persist, subscribeWithSelector } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
@@ -33,9 +32,7 @@ const useStoreBase = create<Store>()(
 
 export const useStore = createSelectorFunctions(useStoreBase) as typeof useStoreBase & ZustandFuncSelectors<Store>;
 
-//? Setup the devtools using 'simple-zustand-devtools'
-//* You can use Redux Devtools Extension as well , with the built in  'zustand/middleware'
-
-if (process.env.NODE_ENV === "development") {
-	mountStoreDevtool("store", useStore);
-}
+//? The 'simple-zustand-devtools' panel is mounted by <StoreDevtools /> after
+//* hydration (src/components/store-devtools.tsx). Mounting it here at module
+//* scope registers `document` as a listening root before the app hydrates and
+//* kills every delegated event handler (see that file for details).

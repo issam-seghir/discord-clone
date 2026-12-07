@@ -1,5 +1,6 @@
 import { ourFileRouter } from "@/app/api/uploadthing/core";
 import "@/app/globals.css";
+import { StoreDevtools } from "@/components/store-devtools";
 import { ModalProvider } from "@/contexts/modal-provider";
 import { QueryProvider } from "@/contexts/query-provider";
 import { SocketProvider } from "@/contexts/socket-provider";
@@ -59,6 +60,7 @@ export default function RootLayout({
 						<SocketProvider>
 							<QueryProvider>
 								<ModalProvider />
+								<StoreDevtools />
 								{children}
 							</QueryProvider>
 						</SocketProvider>
