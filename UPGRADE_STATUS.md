@@ -83,3 +83,83 @@ Audit: **40 advisories (5 critical, 21 high, 13 moderate, 1 low) → 0.**
 - **No DB action was taken** and none is required: schema models are unchanged, no new migration. `prisma migrate dev` no longer runs `generate`/seed implicitly in Prisma 7; `postinstall` now runs `prisma generate`. The seed command moved to `prisma.config.ts` (`node prisma/seed.ts`; the file does not exist in the repo and never did).
 - **Tailwind 4 visuals**: uploadthing dropzone styling, dialog/dropdown/sheet animations (tw-animate-css), dark mode (`@custom-variant dark`), borders (now solely from `* { border-color: hsl(var(--border)) }`), hover styles no longer fire on touch devices (v4 default). Button `cursor: pointer` was restored in `@layer base`.
 - **zod 4**: user-facing error strings in the modals are unchanged; default messages for the two bare `z.string().min(1)` chat schemas changed wording but are never rendered.
+
+---
+
+# Dependency Upgrade Campaign — 2026-12-06/07
+
+Branch `chore/deps-2026-12`, single branch (drift was mostly patch/minor, no cluster worktrees).
+Baseline: `pnpm audit` 17 advisories (1 critical, 6 high, 10 moderate); `scripts/verify.sh` typecheck PASS,
+lint PASS, **build FAIL** — next 16.4.3 refuses to build on its own security gate.
+
+## Result
+- `pnpm audit`: **17 advisories → 0** (`No known vulnerabilities found`).
+- `scripts/verify.sh`: install / typecheck / lint / build all **PASS** (test SKIPPED, no test script).
+- `pnpm outdated`: only `typescript` and `prisma` remain, both deliberately held (below).
+- Browser end-to-end on the upgraded stack: **7/7 steps PASS**, 0 console / page / HTTP errors.
+
+### Upgraded
+| Package | Old → New |
+|---|---|
+| next / eslint-config-next | 16.4.3 → 16.5.0 (pinned) |
+| @clerk/nextjs | 7.9.20 → 7.12.0 |
+| @tanstack/react-query | 5.104.5 → 5.108.6 |
+| axios | 1.20.0 → 1.22.0 |
+| eslint | 10.13.0 → 10.16.0 |
+| @hookform/resolvers | 6.0.0 → 7.0.12 |
+| react-hook-form | 7.91.0 → 7.93.0 |
+| livekit-client | 2.23.0 → 2.26.2 |
+| livekit-server-sdk | 2.19.2 → 2.20.1 |
+| @livekit/components-react | 2.9.24 → 2.9.26 |
+| lucide-react | 1.61.0 → 1.88.0 |
+| zustand | 5.0.16 → 5.1.0 |
+| immer | 11.2.9 → 11.2.14 |
+| tailwindcss / @tailwindcss/postcss | 4.3.3 → 4.3.5 |
+| postcss (dev + override) | 8.5.31 → 8.5.34 |
+| @radix-ui/* (11 packages) | patch bumps (avatar/dialog/popover 1.3.2, dropdown-menu 2.2.2, label 2.1.18, scroll-area 1.4.1, select 2.4.2, separator 2.1.2, slot 1.5.1, tooltip 1.4.2) |
+| @types/node | 26.6.5 → 26.6.11 |
+| @types/react | 19.3.0 → 19.3.3 |
+| dotenv | 18.0.9 → 18.0.10 |
+| sharp (override) | ^0.35.5 → ^0.35.6 |
+| new overrides | @effect/platform ^0.97.2, effect ^3.22.6, cross-spawn ^7.1.2, engine.io ^6.6.13, ws ^8.23.1 |
+
+### Held back — why we are staying
+- **typescript 7.0.2** (staying 6.0.3): still no JS API, `typescript-eslint` hard-fails on it (same reason as the previous campaign).
+- **prisma 8.0.0-rc.40**: `latest` dist-tag is a prerelease; `@prisma/client` stable is 7.10.1. Stayed on the stable pair.
+
+## Regression found and fixed: Next 16.5 hydrates on `document`
+
+next 16.5 hydrates the app into `document` (16.4 used a different container). React marks a container as
+"already listening" the first time any root is created on it, so the module-scope
+`mountStoreDevtool("store", useStore)` in `src/store/store.ts` — which creates a React root on a `<div>`
+during module init, *before* hydration — made React believe `document` was already listening. The app root
+then skipped `listenToAllSupportedEvents(document)` entirely: **every client interaction silently died**
+(no click listeners anywhere; theme toggle, dropdowns, modals, chat submit all no-ops), with no console error.
+
+Fix: `src/components/store-devtools.tsx` mounts the panel from a `useEffect` (post-hydration, dev only,
+double-mount guarded) and `layout.tsx` renders it; the module-scope call and its import were removed from
+`store.ts`. Verified by CDP: `document` regains its delegated `click` listeners and the flow below works.
+
+## Browser end-to-end (Playwright + system Chrome, `http://localhost:3000`)
+Script: `/tmp/opencode/e2e/full-flow.mjs`; artifacts in `/tmp/opencode/e2e/full/`.
+
+| Step | Result |
+|---|---|
+| session valid (lands inside the app) | PASS |
+| server image uploaded via UploadThing (manual-mode dropzone) | PASS |
+| server created and present in the rail | PASS |
+| `general` channel loaded | PASS |
+| message appears live over socket (no reload) | PASS |
+| message persists after reload | PASS |
+| `/api/uploadthing` router responds 200 | PASS |
+
+0 console errors, 0 page errors, 0 HTTP >= 400. One dev-only Next instrumentation error is ignored
+(`performance.measure ... 'ServerIdPage' cannot have a negative time stamp` on client navigation).
+
+Notes:
+- Clerk dev instance is at its **500-user cap** (`user_quota_exceeded`), so no new test account could be
+  created; the run used a Clerk `sign_in_token` for the existing test account instead.
+- The E2E wrote real rows to the dev DB: 2 `Server`s (with UploadThing images, `general` channel, ADMIN
+  member) and 2 `Message`s. Verified with read-only SQL afterwards; nothing was deleted.
+- UploadThing was exercised at runtime end to end (config, presign, ingest, `onClientUploadComplete`), which
+  also proves the `@effect/platform` 0.90.3 → 0.97.2 override does not break `uploadthing@7.7.4`.
